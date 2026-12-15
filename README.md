@@ -1,42 +1,70 @@
-# VVNotepad
+<div align="center">
 
-**A post-quantum notepad, vault and password manager for Windows.**
+<h1>VVNotepad</h1>
 
-[![Platform](https://img.shields.io/badge/platform-x64%20%7C%20ARM64-blue?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-closed--source%2C%20free-lightgrey?style=flat-square)](#license) [![Network](https://img.shields.io/badge/network-none-brightgreen?style=flat-square)](#privacy--data-handling) ![Downloads](https://img.shields.io/badge/downloads-200+-blue?style=flat-square&logo=github)
+<b>A post-quantum notepad, vault and password manager for Windows.</b><br>
+Simple. Portable. Private.
 
-VVNotepad encrypts what you type before it ever touches disk. No accounts, no cloud, no online sync — just notes and logins, locked with a password only you know. Quantum-resistant AES-256 encryption, with an optional Hardened mode.
+[![Platform](https://img.shields.io/badge/platform-x64%20%7C%20ARM64-blue?style=flat-square)](#download) [![License](https://img.shields.io/badge/license-closed--source%2C%20free-lightgrey?style=flat-square)](LICENSE) [![Network](https://img.shields.io/badge/network-none-brightgreen?style=flat-square)](#privacy--data-handling) ![Downloads](https://img.shields.io/badge/downloads-200+-blue?style=flat-square&logo=github)
 
-VVNotepad is made by **Vesuvius Systems**.
+<a href="#download">Download</a> · <a href="#about">About</a> · <a href="#features">Features</a> · <a href="#how-to-use">How to Use</a> · <a href="#privacy--data-handling">Privacy</a> · <a href="#faq">FAQ</a>
 
-[About](#about) · [Features](#features) · [How to Use](#how-to-use) · [Privacy & Data Handling](#privacy--data-handling) · [FAQ](#faq) · [License](#license)
+</div>
+
+<!--
+SCREENSHOTS: add your images to the repo (for example in a folder called "screenshots"),
+then remove the arrows around this block and fix the file names.
+
+<div align="center">
+<img alt="Notes" title="Notes" src="screenshots/notes.png" width="47%"/>
+<img alt="Vault" title="Vault" src="screenshots/vault.png" width="47%"/>
+<img alt="Lock screen" title="Lock screen" src="screenshots/lock.png" width="47%"/>
+<img alt="Themes" title="Themes" src="screenshots/themes.png" width="47%"/>
+</div>
+-->
+
+---
+
+## Download
+
+<a href="https://github.com/vesuvius-sys/VV-Notepad/releases/latest"><img height="40px" alt="Download for Windows" title="Download for Windows" src="https://img.shields.io/badge/Download%20for%20Windows-latest%20release-blue?style=for-the-badge&logo=windows"/></a>
+
+For Windows 10 or 11 (x64 or ARM64). No installer, no setup wizard: download the `.exe` from the latest release and run it.
+
+> [!NOTE]
+> You also need the free **.NET 8** runtime. The app will tell you if it's missing.
 
 ---
 
 ## About
 
+Our notepad encrypts what you type before it ever touches disk. No accounts, no cloud, no online sync, locked with a password only you know. Quantum-resistant AES-256 encryption.
+
 A simple, portable notepad and password manager that keeps your notes and logins safe on your PC.
 
-Notes are encrypted with **AES-256-GCM**, the standard approved for protecting classified government data, and considered quantum-resistant. At setup, pick **Standard** or **Hardened** (adds Argon2id against password guessing). 
+Notes are encrypted with **AES-256-GCM**, the standard approved for protecting classified government data, and considered quantum-resistant. At setup, pick **Standard** or **Hardened** (adds Argon2id against password guessing).
 
 No accounts, no cloud, no network code. Your password is never stored, and there is no recovery, by design.
 
+Made by **Vesuvius Systems**.
+
 ---
 
-## Features
-
-|                          |                                                                                       |
-| ------------------------ | ------------------------------------------------------------------------------------- |
-| 🔒 **Password lock**      | AES-256-GCM, Standard or Hardened (Argon2id), with a password strength checklist at setup |
-| 🗝 **Password vault**     | Logins behind a second password prompt, each with its own icon (key, wallet, mail...) and color, a password generator and a self-clearing clipboard |
-| ⏱ **Auto-lock**          | After 15 idle minutes, on the tilde key, or when Windows locks or sleeps              |
-| 🎥 **Streamer friendly**  | Hidden from most screen capture tools, switchable in the File menu                    |
-| 💾 **Automatic backup**   | An encrypted second copy after each save, plus daily zips (7 newest kept)             |
-| 📤 **Export**             | Notes to TXT, vault to XML or TXT, only after your password (exports are not encrypted) |
-| 📑 **Multiple notes**     | Drag to reorder, rename, delete — each one encrypted separately                       |
-| 🖼 **Embedded images**    | Including animated GIFs, placed anywhere on the page, encrypted like your text        |
-| 🎨 **Per-selection color/size** | Highlight any text and change just its color or size — saved permanently        |
-| ↩ **Real undo/redo**     | A whole sentence undoes at once, like Notepad or Word — plus a ~25s "big undo"        |
-| 🌗 **Eleven themes**      | Switch instantly, no restart needed                                                   |
+<a name="features"></a>
+<table>
+<tr><th align="left"><h3>Features</h3></th><th align="left"><h3>Description</h3></th></tr>
+<tr><td>🔒 <b>Password lock</b></td><td>AES-256-GCM, Standard or Hardened (Argon2id), with a password strength checklist at setup</td></tr>
+<tr><td>🗝 <b>Password vault</b></td><td>Logins behind a second password prompt, each with its own icon (key, wallet, mail...) and color, a password generator and a self-clearing clipboard</td></tr>
+<tr><td>⏱ <b>Auto-lock</b></td><td>After 15 idle minutes, on the tilde key, or when Windows locks or sleeps</td></tr>
+<tr><td>🎥 <b>Streamer friendly</b></td><td>Hidden from most screen capture tools, switchable in the File menu</td></tr>
+<tr><td>💾 <b>Automatic backup</b></td><td>An encrypted second copy after each save, plus daily zips (7 newest kept)</td></tr>
+<tr><td>📤 <b>Export</b></td><td>Notes to TXT, vault to XML or TXT, only after your password (exports are not encrypted)</td></tr>
+<tr><td>📑 <b>Multiple notes</b></td><td>Drag to reorder, rename, delete — each one encrypted separately</td></tr>
+<tr><td>🖼 <b>Embedded images</b></td><td>Including animated GIFs, placed anywhere on the page, encrypted like your text</td></tr>
+<tr><td>🎨 <b>Per-selection color/size</b></td><td>Highlight any text and change just its color or size — saved permanently</td></tr>
+<tr><td>↩ <b>Real undo/redo</b></td><td>A whole sentence undoes at once, like Notepad or Word — plus a ~25s "big undo"</td></tr>
+<tr><td>🌗 <b>Eleven themes</b></td><td>Switch instantly, no restart needed</td></tr>
+</table>
 
 ---
 
@@ -121,17 +149,35 @@ Turn off the right-click entry if you enabled it, delete the <code>.exe</code>, 
 <details>
 <summary><b>Is the source code public?</b></summary>
 <br>
-No — VVNotepad is closed-source and free to use, with no EULA to sign.
+No — VVNotepad is closed-source and free to use, with no EULA to sign. See the License tab.
 </details>
 
 ---
 
-## Requirements
+## Troubleshooting
 
-Windows 10 or 11 (x64 or ARM64), with the free **.NET 8** runtime — the app will tell you if it's missing.
+<details>
 
-No installer, no setup wizard. Just run the `.exe`. Everything it saves is in your local AppData folder (see the FAQ), and the only registry entry is the optional right-click menu.
+<summary>See details</summary>
 
-## License
+### The app says .NET is missing
 
-Closed-source, free to use. No warranty, no support commitment — a personal project, maintained as time allows.
+Install the free **.NET 8 Desktop Runtime** from Microsoft (choose x64 or ARM64 to match your PC), then start VVNotepad again.
+
+### My notes or vault won't open or are missing
+
+Close the app, then copy the contents of the `SecureNotepad_Backup` folder (see the FAQ) over the `SecureNotepad` folder and start the app again. Your password stays the same.
+
+### Something else went wrong
+
+If the app hit an error it wrote a `crash.log` file in the `SecureNotepad` folder. Open an [issue](https://github.com/vesuvius-sys/VV-Notepad/issues/new) and describe what happened. Don't paste your notes or password.
+
+</details>
+
+---
+
+## Acknowledgements
+
+- Graphics are drawn with [SkiaSharp](https://github.com/mono/SkiaSharp) and [OpenTK](https://github.com/opentk/opentk)
+- Hardened mode uses [Konscious.Security.Cryptography](https://github.com/kmaragon/Konscious.Security.Cryptography) for Argon2id
+- Made by Vesuvius Systems. Also check out [TWK3R](https://github.com/vesuvius-sys/TWK3R), our Windows privacy tool.
