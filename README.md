@@ -2,9 +2,9 @@
 
 **A password-locked notepad for Windows. Everything stays on your PC.**
 
-[![Platform](https://img.shields.io/badge/platform-x64%20%7C%20ARM64-blue?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-closed--source%2C%20free-lightgrey?style=flat-square)](#license) [![Network](https://img.shields.io/badge/network-none-brightgreen?style=flat-square)](#privacy--data-handling)
+[![Platform](https://img.shields.io/badge/platform-x64%20%7C%20ARM64-blue?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-closed--source%2C%20free-lightgrey?style=flat-square)](#license) [![Network](https://img.shields.io/badge/network-none-brightgreen?style=flat-square)](#privacy--data-handling) ![Downloads](https://img.shields.io/badge/downloads-200+-blue?style=flat-square&logo=github)
 
-VVNotepad encrypts what you type before it ever touches disk. No accounts, no cloud, no background sync — just notes, locked with a password only you know.
+VVNotepad encrypts what you type before it ever touches disk. No accounts, no cloud, no online sync — just notes and logins, locked with a password only you know. Quantum-resistant AES-256 encryption, with an optional Hardened mode.
 
 VVNotepad is made by **Vesuvius Systems**. If you want more control over your privacy on Windows, check out our other tool, [TWK3R](https://github.com/vesuvius-sys/TWK3R).
 
@@ -16,7 +16,7 @@ VVNotepad is made by **Vesuvius Systems**. If you want more control over your pr
 
 Most "secure" notepads either don't really encrypt anything, or quietly sync your notes somewhere in the background. VVNotepad does neither — it's a plain desktop notepad that locks your notes with real encryption and has no code path that can send anything anywhere.
 
-Your password becomes the encryption key using **AES-256-GCM**, the same standard used to protect classified government data. The password itself is never stored — only a random "salt" value needed to rebuild the key next time, which is useless without the password. There's no reset option by design: if the app could recover your password, the lock wouldn't mean much.
+Your notes are encrypted with **AES-256-GCM**, using a key made from your password. AES-256 is considered quantum-resistant: even a future quantum computer is not expected to break it. At first setup you can also pick **Hardened**, which adds Argon2id to make password guessing much slower. Honestly, a strong password matters more than either. The password itself is never stored — only a random "salt" value needed to rebuild the key next time, which is useless without the password. There's no reset option by design: if the app could recover your password, the lock wouldn't mean much.
 
 ---
 
@@ -24,12 +24,17 @@ Your password becomes the encryption key using **AES-256-GCM**, the same standar
 
 |                          |                                                                                       |
 | ------------------------ | ------------------------------------------------------------------------------------- |
-| 🔒 **Password lock**      | AES-256-GCM encryption, key derived from your password — no recovery path, on purpose |
+| 🔒 **Password lock**      | AES-256-GCM, Standard or Hardened (Argon2id), with a password strength checklist at setup |
+| 🗝 **Password vault**     | Logins behind a second password prompt, each with its own icon (key, wallet, mail...) and color, a password generator and a self-clearing clipboard |
+| ⏱ **Auto-lock**          | After 15 idle minutes, on the tilde key, or when Windows locks or sleeps              |
+| 🎥 **Streamer friendly**  | Hidden from most screen capture tools, switchable in the File menu                    |
+| 💾 **Automatic backup**   | An encrypted second copy after each save, plus daily zips (7 newest kept)             |
+| 📤 **Export**             | Notes to TXT, vault to XML or TXT, only after your password (exports are not encrypted) |
 | 📑 **Multiple notes**     | Drag to reorder, rename, delete — each one encrypted separately                       |
 | 🖼 **Embedded images**    | Including animated GIFs, placed anywhere on the page, encrypted like your text        |
 | 🎨 **Per-selection color/size** | Highlight any text and change just its color or size — saved permanently        |
 | ↩ **Real undo/redo**     | A whole sentence undoes at once, like Notepad or Word — plus a ~25s "big undo"        |
-| 🌗 **Eight themes**       | Switch instantly, no restart needed                                                   |
+| 🌗 **Eleven themes**      | Switch instantly, no restart needed                                                   |
 
 ---
 
