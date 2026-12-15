@@ -1,12 +1,12 @@
 # VVNotepad
 
-**A password-locked notepad for Windows. Everything stays on your PC.**
+**A post-quantum notepad, vault and password manager for Windows.**
 
 [![Platform](https://img.shields.io/badge/platform-x64%20%7C%20ARM64-blue?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-closed--source%2C%20free-lightgrey?style=flat-square)](#license) [![Network](https://img.shields.io/badge/network-none-brightgreen?style=flat-square)](#privacy--data-handling) ![Downloads](https://img.shields.io/badge/downloads-200+-blue?style=flat-square&logo=github)
 
 VVNotepad encrypts what you type before it ever touches disk. No accounts, no cloud, no online sync — just notes and logins, locked with a password only you know. Quantum-resistant AES-256 encryption, with an optional Hardened mode.
 
-VVNotepad is made by **Vesuvius Systems**. If you want more control over your privacy on Windows, check out our other tool, [TWK3R](https://github.com/vesuvius-sys/TWK3R).
+VVNotepad is made by **Vesuvius Systems**.
 
 [About](#about) · [Features](#features) · [How to Use](#how-to-use) · [Privacy & Data Handling](#privacy--data-handling) · [FAQ](#faq) · [License](#license)
 
@@ -14,9 +14,11 @@ VVNotepad is made by **Vesuvius Systems**. If you want more control over your pr
 
 ## About
 
-A simple, portable notepad that keeps your notes safe on your PC.
+A simple, portable notepad and password manager that keeps your notes and logins safe on your PC.
 
-Notes are encrypted with **AES-256-GCM**, the standard approved for protecting classified government data, and considered quantum-resistant. At setup, pick **Standard** or **Hardened** (adds Argon2id against password guessing). No accounts, no cloud, no network code. Your password is never stored, and there is no recovery, by design.
+Notes are encrypted with **AES-256-GCM**, the standard approved for protecting classified government data, and considered quantum-resistant. At setup, pick **Standard** or **Hardened** (adds Argon2id against password guessing). 
+
+No accounts, no cloud, no network code. Your password is never stored, and there is no recovery, by design.
 
 ---
 
@@ -71,9 +73,49 @@ Yes — notes save automatically as you type, and again on close.
 </details>
 
 <details>
+<summary><b>Where are my notes and data stored?</b></summary>
+<br>
+Everything is in <code>%LocalAppData%\SecureNotepad</code> (usually <code>C:\Users\&lt;you&gt;\AppData\Local\SecureNotepad</code>):
+<br><br>
+
+| Path | What it is |
+| ---- | ---------- |
+| `Notes\` | Your notes, encrypted. Note names are visible as file names |
+| `Notes\.salt`, `Notes\.marker` | Needed to unlock. Never delete them |
+| `Notes\images\` | Your embedded pictures, encrypted |
+| `vault.dat` | Your vault logins, encrypted |
+| `*.fmt.txt`, `*.img.txt` | Text colors/sizes and image positions per note (not encrypted) |
+| `theme.txt`, `order.txt`, `textcolor.txt`, `capture.txt` | Your settings |
+| `crash.log` | Only created if the app hits an error |
+
+Backups sit next to that folder: `SecureNotepad_Backup` (encrypted copy, updated after each save) and `SecureNotepad_Zips` (daily zips, 7 newest kept).
+</details>
+
+<details>
+<summary><b>Does it use the Windows registry?</b></summary>
+<br>
+Not unless you turn on the optional right-click entry "Convert to secured note". It is for the current user only (no admin rights) and adds these keys, each with a <code>command</code> subkey:
+<br><br>
+
+```
+HKCU\Software\Classes\SystemFileAssociations\.txt\shell\VVNotepadConvert
+HKCU\Software\Classes\SystemFileAssociations\.md\shell\VVNotepadConvert
+HKCU\Software\Classes\SystemFileAssociations\.log\shell\VVNotepadConvert
+```
+
+Turning the option off removes them. VVNotepad writes nothing else to the registry.
+</details>
+
+<details>
 <summary><b>Can I move my notes to another PC?</b></summary>
 <br>
-Yes, copy the encrypted notes folder over and unlock it with the same password on the other machine.
+Yes, copy the whole <code>SecureNotepad</code> folder (see above) to the same place on the other PC and unlock it with the same password. Copying only <code>Notes</code> would leave your vault and formatting behind.
+</details>
+
+<details>
+<summary><b>How do I remove everything?</b></summary>
+<br>
+Turn off the right-click entry if you enabled it, delete the <code>.exe</code>, then delete the <code>SecureNotepad</code>, <code>SecureNotepad_Backup</code> and <code>SecureNotepad_Zips</code> folders.
 </details>
 
 <details>
@@ -88,7 +130,7 @@ No — VVNotepad is closed-source and free to use, with no EULA to sign.
 
 Windows 10 or 11 (x64 or ARM64), with the free **.NET 8** runtime — the app will tell you if it's missing.
 
-No installer, no setup wizard. Just run the `.exe` — your notes are saved to your local AppData folder, encrypted, and nothing else on your system is touched.
+No installer, no setup wizard. Just run the `.exe`. Everything it saves is in your local AppData folder (see the FAQ), and the only registry entry is the optional right-click menu.
 
 ## License
 
