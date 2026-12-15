@@ -14,9 +14,9 @@ VVNotepad is made by **Vesuvius Systems**. If you want more control over your pr
 
 ## About
 
-Most "secure" notepads either don't really encrypt anything, or quietly sync your notes somewhere in the background. VVNotepad does neither — it's a plain desktop notepad that locks your notes with real encryption and has no code path that can send anything anywhere.
+A simple, portable notepad that keeps your notes safe on your PC.
 
-Your notes are encrypted with **AES-256-GCM**, using a key made from your password. AES-256 is considered quantum-resistant: even a future quantum computer is not expected to break it. At first setup you can also pick **Hardened**, which adds Argon2id to make password guessing much slower. Honestly, a strong password matters more than either. The password itself is never stored — only a random "salt" value needed to rebuild the key next time, which is useless without the password. There's no reset option by design: if the app could recover your password, the lock wouldn't mean much.
+Notes are encrypted with **AES-256-GCM**, the standard approved for protecting classified government data, and considered quantum-resistant. At setup, pick **Standard** or **Hardened** (adds Argon2id against password guessing). No accounts, no cloud, no network code. Your password is never stored, and there is no recovery, by design.
 
 ---
 
